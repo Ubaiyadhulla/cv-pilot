@@ -1,1 +1,69 @@
 @import "tailwindcss";
+
+@font-face{
+    font-family:"DM Sans";
+    src:url("./assets/fonts/DM_Sans/DM_Sans-Regular.ttf")format("truetype");
+    font-weight:100 1000;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Lora";
+    src: url("./assets/fonts/Lora/Lora-VariableFont_wght.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+@theme {
+    /* Color system */
+
+    --color-primary: #C2410C;
+    --color-primary-hover: #9A3412;
+
+    --color-canvas: #F2F0ED;
+    --color-surface: #FFFFFF;
+    --color-dark: #151515;
+
+    --color-ink: #171717;
+    --color-muted: #666666;
+    --color-line: #D1D1D1;
+
+    --color-success: #15803D;
+    --color-error: #DC2626;
+
+    /* Typography */
+
+    
+    --font-heading: "Lora", serif;
+    --font-body: "DM Sans", sans-serif;
+
+
+    --text-display: 3.5rem;
+    --text-display--line-height: 1.15;
+
+    --text-h1: 2.5rem;
+    --text-h2: 2rem;
+    --text-h3: 1.5rem;
+
+    /* Border radius */
+
+    --radius-button: 6px;
+    --radius-input: 6px;
+    --radius-card: 12px;
+
+    /* Layout */
+
+    --container-page: 1440px;
+}
+
+@layer base {
+    body {
+        @apply bg-canvas text-ink font-body;
+    }
+
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+}
