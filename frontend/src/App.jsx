@@ -1,61 +1,28 @@
-import { useState } from "react";
-import Container from "./components/ui/Container";
-import Input from "./components/ui/Input";
-import Button from "./components/ui/Button";
+import { Routes, Route } from 'react-router'
+import Home from './pages/Home'
 
-function App() {
-
-    const [name, setName] = useState("");
-
+const App = () => {
     return (
-        <Container className="py-10">
+        <Routes>
 
-            <h1 className="font-heading text-4xl font-bold mb-8">
-                Input Design System
-            </h1>
+            <Route path="/" element={<Home />} />
 
-            <div className="max-w-md space-y-5">
+            <Route
+                path="/templates"
+                element={<h1>Template Selection Page</h1>}
+            />
 
-                <Input
-                    label="Full Name"
-                    placeholder="Enter your name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                />
+            <Route
+                path="/builder/contact"
+                element={<h1>Resume Builder Page</h1>}
+            />
 
-                <Input
-                    label="Email"
-                    type="email"
-                    placeholder="Enter your email"
-                />
+            <Route
+                path="*"
+                element={<h1>Page Not Found</h1>}
+            />
 
-                <Input
-                    label="Password"
-                    type="password"
-                    placeholder="Enter password"
-                />
-
-                <Input
-                    label="Phone Number"
-                    type="tel"
-                    error="Phone number is required"
-                />
-
-                <Input
-                    label="Disabled Input"
-                    placeholder="Not available"
-                    disabled
-                />
-
-                <Button className="w-full">
-                    Continue
-                </Button>
-
-                <p>Entered Name: {name}</p>
-
-            </div>
-
-        </Container>
+        </Routes>
     )
 }
 

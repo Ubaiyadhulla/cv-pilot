@@ -67,3 +67,229 @@
         cursor: pointer;
     }
 }
+/* ==========================
+   HERO RESUME ANIMATION
+========================== */
+
+.resume-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 48%;
+    height: auto;
+
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+
+    animation:
+        resumeSwap 6s ease-in-out infinite,
+        resumeLayer 6s step-end infinite;
+}
+
+
+/* Animation delay */
+
+.resume-one {
+    animation-delay: 0s;
+}
+
+.resume-two {
+    animation-delay: -3s;
+}
+
+
+/* Position and size animation */
+
+@keyframes resumeSwap {
+
+    0%, 30%, 100% {
+        transform: translate(-30%, -58%) scale(1);
+        opacity: 1;
+    }
+
+    50%, 80% {
+        transform: translate(-85%, -40%) scale(0.85);
+        opacity: 0.65;
+    }
+
+}
+
+
+/* Front and back layer animation */
+
+@keyframes resumeLayer {
+
+    0% {
+        z-index: 2;
+    }
+
+    40% {
+        z-index: 1;
+    }
+
+    90%, 100% {
+        z-index: 2;
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .resume-card {
+        animation: none;
+    }
+
+    .resume-one {
+        transform: translate(-30%, -58%) scale(1);
+        opacity: 1;
+        z-index: 2;
+    }
+
+    .resume-two {
+        transform: translate(-85%, -40%) scale(0.85);
+        opacity: 0.65;
+        z-index: 1;
+    }
+
+}
+
+/* ==========================
+   TEMPLATE CAROUSEL
+========================== */
+
+.template-carousel {
+    position: relative;
+    width: 100%;
+    height: clamp(240px, 29vw, 370px);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* Individual resume */
+
+.template-card {
+    position: absolute;
+
+    top: 50%;
+    left: calc(50% + var(--position) * 20%);
+
+    width: 12%;
+    max-width: 155px;
+
+    transform: translate(-50%, -50%) scale(1);
+
+    transition:
+        left 0.7s ease-in-out,
+        transform 0.7s ease-in-out;
+
+    z-index: 1;
+}
+
+
+/* Center resume */
+
+.template-card[data-position="0"] {
+    transform: translate(-50%, -50%) scale(1.5);
+    z-index: 3;
+}
+
+
+/* Move the last resume to the opposite side */
+
+.template-card[data-position="2"] {
+    transition: none;
+}
+
+
+/* Resume image */
+
+.template-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 210 / 297;
+    object-fit: contain;
+
+    transition: opacity 0.3s ease;
+}
+
+
+/* Select button */
+
+.template-select {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease;
+}
+
+
+/* Hover and keyboard focus effects */
+
+.template-card:hover .template-image,
+.template-card:focus-within .template-image {
+    opacity: 0.5;
+}
+
+.template-card:hover .template-select,
+.template-card:focus-within .template-select {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 640px) {
+
+    .template-carousel {
+        height: 240px;
+    }
+
+    .template-card {
+        width: 24%;
+        left: calc(50% + var(--position) * 30%);
+    }
+
+    .template-card[data-position="-2"],
+    .template-card[data-position="2"] {
+        display: none;
+    }
+}
+
+
+/* Touchscreen devices */
+
+@media (hover: none) {
+
+    .template-select {
+        opacity: 1;
+        pointer-events: auto;
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .template-card,
+    .template-image,
+    .template-select {
+        transition: none;
+    }
+
+}
