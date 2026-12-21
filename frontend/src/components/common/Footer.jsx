@@ -15,7 +15,7 @@ function Footer({ contactEmail, instagramUrl, linkedinUrl }) {
         "text-white/70 hover:text-primary transition-colors duration-200";
 
     return (
-        <footer id="feedback" className="bg-dark text-white">
+         <footer id="feedback" className="bg-dark text-white">
 
             <Container className="py-12 md:py-16">
 

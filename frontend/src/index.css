@@ -72,14 +72,19 @@
 ========================== */
 
 .resume-card {
-    position: absolute;
-    top: 50%;
-    left: 50%;
+    grid-area: 1 / 1;
+
+    position: relative;
 
     width: 48%;
     height: auto;
+    aspect-ratio: 17 / 22;
+    object-fit: contain;
+
+    display: block;
 
     border-radius: 6px;
+
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
 
     animation:
@@ -88,11 +93,14 @@
 }
 
 
-/* Animation delay */
+/* First resume */
 
 .resume-one {
     animation-delay: 0s;
 }
+
+
+/* Second resume */
 
 .resume-two {
     animation-delay: -3s;
@@ -104,12 +112,12 @@
 @keyframes resumeSwap {
 
     0%, 30%, 100% {
-        transform: translate(-30%, -58%) scale(1);
+        transform: translate(20%, -8%) scale(1);
         opacity: 1;
     }
 
     50%, 80% {
-        transform: translate(-85%, -40%) scale(0.85);
+        transform: translate(-35%, 10%) scale(0.85);
         opacity: 0.65;
     }
 
@@ -144,13 +152,13 @@
     }
 
     .resume-one {
-        transform: translate(-30%, -58%) scale(1);
+        transform: translate(20%, -8%) scale(1);
         opacity: 1;
         z-index: 2;
     }
 
     .resume-two {
-        transform: translate(-85%, -40%) scale(0.85);
+        transform: translate(-35%, 10%) scale(0.85);
         opacity: 0.65;
         z-index: 1;
     }
@@ -292,4 +300,8 @@
         transition: none;
     }
 
+}
+
+html {
+    scroll-behavior: smooth;
 }

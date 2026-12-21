@@ -1,10 +1,12 @@
 import Container from "../ui/Container";
 import Button from "../ui/Button";
+import { useNavigate } from "react-router";
 
 import resumeFront from "../../assets/images/Resumes/resume1.avif";
 import resumeBack from "../../assets/images/Resumes/resume2.avif";
 
 function Hero() {
+    const navigate = useNavigate();
     return (
         <section className="bg-canvas">
 
@@ -30,7 +32,8 @@ function Hero() {
 
                         <div className="flex flex-wrap gap-6">
 
-                            <Button variant="outline">
+                            <Button   variant="outline"
+                             onClick={() => navigate("/templates")}>
                                 Create cv
                             </Button>
 
@@ -44,7 +47,7 @@ function Hero() {
 
                     {/* Right side - Resume animation */}
 
-                    <div className="relative isolate w-full max-w-lg aspect-[5/4] mx-auto hidden md:block">
+                    {/* <div className="relative isolate w-full max-w-lg aspect-[5/4] mx-auto hidden md:block self-center ">
 
                         <img
                             src={resumeFront}
@@ -58,7 +61,26 @@ function Hero() {
                             className="resume-card resume-two"
                         />
 
-                    </div>
+                    </div> */}
+                    {/* Right side - Resume animation */}
+
+<div className="relative isolate hidden md:grid place-items-center w-full max-w-lg aspect-[5/4] mx-auto">
+
+    <img
+        src={resumeFront}
+        alt="Professional resume template"
+        className="resume-card resume-one"
+        loading="eager"
+    />
+
+    <img
+        src={resumeBack}
+        alt="Alternative resume template"
+        className="resume-card resume-two"
+        loading="eager"
+    />
+
+</div>
 
                 </div>
 

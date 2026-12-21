@@ -9,7 +9,7 @@ function Navbar() {
 
                 <img src={logo} alt="CV Pilot" className="w-32" />
 
-                <nav className="hidden font-heading md:flex items-center gap-8">
+                <nav className="hidden font-heading md:flex items-center gap-8 ">
                     <a href="/">Home</a>
                     <a href="#templates">Templates</a>
                     <a href="#footer">Footer</a>
