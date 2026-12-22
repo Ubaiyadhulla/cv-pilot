@@ -6,6 +6,10 @@ import BuilderContact from "./pages/BuilderContact";
 
 import BuilderLayout from "./layouts/BuilderLayout";
 import BuilderExperience from "./pages/BuilderExperience";
+import BuilderEducation from "./pages/BuilderEducation";
+import BuilderSkills from "./pages/BuilderSkills";
+import BuilderSummary from "./pages/BuilderSummary";
+import BuilderDownload from "./pages/BuilderDownload";
 
 
 function App() {
@@ -44,22 +48,22 @@ function App() {
 
                 <Route
                     path="education"
-                    element={<h1>Education Form</h1>}
+                    element={<BuilderEducation />}
                 />
 
                 <Route
                     path="skills"
-                    element={<h1>Skills & Projects Form</h1>}
+                    element={<BuilderSkills />}
                 />
 
                 <Route
                     path="summary"
-                    element={<h1>Professional Summary Form</h1>}
+                    element={<BuilderSummary />}
                 />
 
                 <Route
                     path="download"
-                    element={<h1>Download Resume</h1>}
+                    element={<BuilderDownload />}
                 />
 
             </Route>

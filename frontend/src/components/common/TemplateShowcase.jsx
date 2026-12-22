@@ -13,9 +13,9 @@ function TemplateShowcase() {
 
     const [hasFocus, setHasFocus] = useState(false);
 
-    const [isPaused, setIsPaused] = useState(() =>
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    );
+   const [isPaused] = useState(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+);
 
     useEffect(() => {
 
@@ -104,7 +104,7 @@ function TemplateShowcase() {
 
                 {/* Animation pause control */}
 
-                <div className="flex justify-center">
+                {/* <div className="flex justify-center">
 
                     <button
                         type="button"
@@ -114,7 +114,7 @@ function TemplateShowcase() {
                         {isPaused ? "Play animation" : "Pause animation"}
                     </button>
 
-                </div>
+                </div> */}
 
             </Container>
 

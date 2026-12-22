@@ -71,8 +71,19 @@ function BuilderLayout() {
 
             {/* Main builder layout */}
 
-            <main className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_minmax(0,1fr)] gap-6 max-w-[1600px] mx-auto p-4 md:p-8">
-
+<main
+    className="
+        grid
+        grid-cols-1
+        lg:grid-cols-[250px_minmax(0,1fr)_minmax(0,1fr)]
+        gap-6
+        max-w-[1600px]
+        mx-auto
+        p-4
+        md:p-8
+        items-start
+    "
+>
                 {/* Left - Sidebar */}
 
                 <BuilderSidebar />

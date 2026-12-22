@@ -47,24 +47,9 @@ function Hero() {
 
                     {/* Right side - Resume animation */}
 
-                    {/* <div className="relative isolate w-full max-w-lg aspect-[5/4] mx-auto hidden md:block self-center ">
+                    
 
-                        <img
-                            src={resumeFront}
-                            alt="Professional resume template"
-                            className="resume-card resume-one"
-                        />
-
-                        <img
-                            src={resumeBack}
-                            alt="Alternative resume template"
-                            className="resume-card resume-two"
-                        />
-
-                    </div> */}
-                    {/* Right side - Resume animation */}
-
-<div className="relative isolate hidden md:grid place-items-center w-full max-w-lg aspect-[5/4] mx-auto">
+     <div className="relative isolate hidden md:grid place-items-center w-full max-w-lg aspect-[5/4] mx-auto">
 
     <img
         src={resumeFront}
