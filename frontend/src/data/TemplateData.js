@@ -33,6 +33,6 @@ export const templates = [
         id: "elegant",
         name: "Elegant",
         image: template5,
-        categories: ["classic", "photo"]
+        categories: ["classic"]
     }
 ];

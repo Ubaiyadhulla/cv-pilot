@@ -1,0 +1,474 @@
+/* ==============================
+   MODERN RESUME TEMPLATE
+================================ */
+
+.modern-resume {
+
+    --modern-primary: #0f2942;
+    --modern-accent: #2563eb;
+    --modern-sidebar: #edf3f8;
+    --modern-text: #334155;
+    --modern-muted: #475569;
+    --modern-border: #cbd5e1;
+
+    width: 210mm;
+    min-height: 297mm;
+
+    background-color: #ffffff;
+    color: var(--modern-text);
+
+    font-family: "DM Sans", Arial, sans-serif;
+
+    font-size: 10pt;
+    line-height: 1.45;
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* Reset template typography */
+
+.modern-resume h1,
+.modern-resume h2,
+.modern-resume h3,
+.modern-resume p,
+.modern-resume ul {
+
+    margin: 0;
+
+    font-family: inherit;
+
+}
+
+
+/* ==============================
+   HEADER
+================================ */
+
+.modern-header {
+
+    background-color: var(--modern-primary);
+
+    color: #ffffff;
+
+    padding: 11mm 14mm;
+
+    border-bottom: 1.5mm solid var(--modern-accent);
+
+}
+
+
+.modern-name {
+
+    font-size: 25pt;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+}
+
+
+.modern-resume .modern-job-title {
+
+    margin-top: 1.5mm;
+
+    font-size: 13pt;
+
+    font-weight: 400;
+
+    color: #dbeafe;
+
+}
+
+
+/* ==============================
+   TWO COLUMN LAYOUT
+================================ */
+
+.modern-layout {
+
+    display: grid;
+
+    grid-template-columns: 32% 68%;
+
+    flex: 1;
+
+    align-items: stretch;
+
+}
+
+
+/* ==============================
+   LEFT SIDEBAR
+================================ */
+
+.modern-sidebar {
+
+    min-width: 0;
+
+    background-color: var(--modern-sidebar);
+
+    padding: 9mm 6mm 10mm 9mm;
+
+}
+
+
+/* ==============================
+   MAIN CONTENT
+================================ */
+
+.modern-main {
+
+    min-width: 0;
+
+    padding: 9mm 11mm 10mm 9mm;
+
+}
+
+
+/* ==============================
+   SECTION STYLING
+================================ */
+
+.modern-section {
+
+    margin-bottom: 6mm;
+
+}
+
+
+.modern-section:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.modern-resume .modern-section-heading {
+
+    color: var(--modern-primary);
+
+    font-size: 11.5pt;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.6px;
+
+    padding-bottom: 1.5mm;
+
+    margin-bottom: 3mm;
+
+    border-bottom: 1pt solid var(--modern-border);
+
+    break-after: avoid;
+
+}
+
+
+/* ==============================
+   CONTACT DETAILS
+================================ */
+
+.modern-contact-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3mm;
+
+}
+
+
+.modern-contact-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.5mm;
+
+    font-size: 9pt;
+
+}
+
+
+.modern-contact-item strong {
+
+    color: var(--modern-primary);
+
+    font-size: 9.5pt;
+
+    font-weight: 700;
+
+}
+
+
+.modern-resume a {
+
+    color: var(--modern-accent);
+
+    text-decoration: underline;
+
+    text-underline-offset: 2px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==============================
+   SKILLS
+================================ */
+
+.modern-skills {
+
+    list-style-type: disc;
+
+    padding-left: 4.5mm;
+
+}
+
+
+.modern-skills li {
+
+    margin-bottom: 1.5mm;
+
+    font-size: 9.5pt;
+
+    break-inside: avoid;
+
+}
+
+
+.modern-skills li::marker {
+
+    color: var(--modern-accent);
+
+}
+
+
+/* ==============================
+   EDUCATION
+================================ */
+
+.modern-education {
+
+    margin-bottom: 4mm;
+
+    font-size: 9.5pt;
+
+    break-inside: avoid;
+
+}
+
+
+.modern-education:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.modern-resume .modern-institution {
+
+    margin-top: 1mm;
+
+    color: var(--modern-muted);
+
+}
+
+
+.modern-resume .modern-grade {
+
+    margin-top: 1mm;
+
+    font-weight: 600;
+
+}
+
+
+/* ==============================
+   SUMMARY
+================================ */
+
+.modern-summary {
+
+    white-space: pre-wrap;
+
+    line-height: 1.5;
+
+}
+
+
+/* ==============================
+   EXPERIENCE AND PROJECTS
+================================ */
+
+.modern-entry {
+
+    margin-bottom: 5mm;
+
+    break-inside: avoid;
+
+}
+
+
+.modern-entry:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.modern-resume .modern-entry-title {
+
+    color: var(--modern-primary);
+
+    font-size: 11pt;
+
+    font-weight: 700;
+
+    line-height: 1.3;
+
+}
+
+
+.modern-resume .modern-company {
+
+    color: var(--modern-accent);
+
+    font-size: 10pt;
+
+    font-weight: 600;
+
+    margin-top: 0.8mm;
+
+}
+
+
+.modern-resume .modern-date {
+
+    color: var(--modern-muted);
+
+    font-size: 9pt;
+
+    margin-top: 0.8mm;
+
+}
+
+
+/* ==============================
+   BULLET POINTS
+================================ */
+
+.modern-resume .modern-bullet-list {
+
+    list-style-type: disc;
+
+    padding-left: 5mm;
+
+    margin-top: 1.5mm;
+
+}
+
+
+.modern-bullet-list li {
+
+    margin-bottom: 1mm;
+
+    padding-left: 0.5mm;
+
+}
+
+
+.modern-bullet-list li::marker {
+
+    color: var(--modern-accent);
+
+}
+
+
+/* ==============================
+   PROJECTS
+================================ */
+
+.modern-resume .modern-technologies {
+
+    margin-top: 1mm;
+
+    font-size: 9.5pt;
+
+    font-weight: 500;
+
+    color: var(--modern-muted);
+
+    font-style: italic;
+
+}
+
+
+.modern-project-links {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 4mm;
+
+    margin-top: 2mm;
+
+    font-size: 9pt;
+
+    font-weight: 600;
+
+}
+
+
+/* ==============================
+   PRINT PREPARATION
+================================ */
+
+@media print {
+
+    .modern-resume {
+
+        width: 100%;
+
+        min-height: auto;
+
+        box-shadow: none;
+
+        print-color-adjust: exact;
+
+        -webkit-print-color-adjust: exact;
+
+    }
+
+    .modern-entry,
+    .modern-education {
+
+        break-inside: avoid;
+
+    }
+
+    .modern-section-heading {
+
+        break-after: avoid;
+
+    }
+
+}

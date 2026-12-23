@@ -46,7 +46,7 @@ function BuilderLayout() {
     }
 
     return (
-        <div className="min-h-screen bg-canvas">
+        <div className="h-screen bg-canvas">
 
             {/* Builder header */}
 

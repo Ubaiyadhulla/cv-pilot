@@ -1,0 +1,348 @@
+/* ==============================
+   CLASSIC RESUME TEMPLATE
+================================ */
+
+.classic-resume {
+
+    width: 210mm;
+    min-height: 297mm;
+
+    padding: 12mm 14mm;
+
+    background-color: #ffffff;
+    color: #000000;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* Reset template typography */
+
+.classic-resume h1,
+.classic-resume h2,
+.classic-resume h3,
+.classic-resume p,
+.classic-resume ul {
+
+    margin: 0;
+
+    font-family: inherit;
+
+}
+
+.classic-resume h3 {
+
+    font-size: inherit;
+    font-weight: inherit;
+
+}
+
+
+/* ==============================
+   HEADER
+================================ */
+
+.classic-header {
+
+    text-align: center;
+
+}
+
+
+/* Full name */
+
+.classic-name {
+
+    font-size: 22pt;
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    text-transform: uppercase;
+
+    border-top: 1.5pt solid #000000;
+
+    border-bottom: 1.5pt solid #000000;
+
+    padding: 3mm 0;
+
+}
+
+.classic-name strong {
+
+    font-weight: 700;
+
+}
+
+
+/* Professional title */
+
+.classic-resume .classic-job-title {
+
+    font-size: 11pt;
+
+    font-weight: 600;
+
+    margin-top: 2mm;
+
+}
+
+
+/* Contact information */
+
+.classic-resume .classic-contact {
+
+    font-size: 10pt;
+
+    margin-top: 1.5mm;
+
+}
+
+
+/* Professional links */
+
+.classic-links {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 1mm 4mm;
+
+    margin-top: 1mm;
+
+    font-size: 9.5pt;
+
+}
+
+.classic-resume a {
+
+    color: #000000;
+
+    text-decoration: underline;
+
+    text-underline-offset: 2px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==============================
+   SECTION STYLING
+================================ */
+
+.classic-section {
+
+    margin-top: 5mm;
+
+}
+
+
+/* Section heading */
+
+.classic-resume .classic-section-heading {
+
+    font-size: 11pt;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    border-top: 1.25pt solid #000000;
+
+    border-bottom: 1.25pt solid #000000;
+
+    padding: 1mm 0;
+
+    margin-bottom: 1.5mm;
+
+    break-after: avoid;
+
+}
+
+
+/* ==============================
+   PROFESSIONAL SUMMARY
+================================ */
+
+.classic-summary {
+
+    white-space: pre-wrap;
+
+    line-height: 1.4;
+
+}
+
+
+/* ==============================
+   SKILLS
+================================ */
+
+.classic-skills {
+
+    column-count: 2;
+
+    column-gap: 10mm;
+
+    list-style-type: disc;
+
+    padding-left: 7mm;
+
+}
+
+.classic-skills li {
+
+    padding-left: 1mm;
+
+    break-inside: avoid;
+
+}
+
+
+/* ==============================
+   EXPERIENCE AND EDUCATION
+================================ */
+
+.classic-entry {
+
+    margin-bottom: 2.5mm;
+
+    break-inside: avoid;
+
+}
+
+.classic-entry:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* Left and right alignment */
+
+.classic-row {
+
+    display: flex;
+
+    align-items: baseline;
+
+    justify-content: space-between;
+
+    gap: 4mm;
+
+}
+
+.classic-row > * {
+
+    min-width: 0;
+
+}
+
+.classic-row > :last-child:not(:only-child) {
+
+    text-align: right;
+
+    max-width: 45%;
+
+    flex-shrink: 0;
+
+}
+
+
+/* Bold text */
+
+.classic-resume .classic-bold {
+
+    font-weight: 700;
+
+}
+
+
+/* ==============================
+   BULLET POINTS
+================================ */
+
+.classic-bullet-list {
+
+    list-style-type: disc;
+
+    padding-left: 10mm;
+
+}
+
+.classic-bullet-list li {
+
+    padding-left: 1mm;
+
+    margin-top: 0.5mm;
+
+}
+
+
+/* ==============================
+   PROJECTS
+================================ */
+
+.classic-project-links {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: flex-end;
+
+    gap: 3mm;
+
+    font-size: 9.5pt;
+
+}
+
+.classic-technologies {
+
+    font-style: italic;
+
+    font-size: 10pt;
+
+}
+
+
+/* ==============================
+   PRINT PREPARATION
+================================ */
+
+@media print {
+
+    .classic-resume {
+
+        width: 100%;
+
+        min-height: auto;
+
+        box-shadow: none;
+
+    }
+
+    .classic-section-heading {
+
+        break-after: avoid;
+
+    }
+
+    .classic-entry {
+
+        break-inside: avoid;
+
+    }
+
+}

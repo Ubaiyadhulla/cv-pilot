@@ -181,6 +181,7 @@ function BuilderSidebar() {
             p-4
             lg:p-5
             min-w-0
+            md:h-full
         ">
 
             {/* Sidebar heading */}

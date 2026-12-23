@@ -11,6 +11,8 @@ import BuilderSkills from "./pages/BuilderSkills";
 import BuilderSummary from "./pages/BuilderSummary";
 import BuilderDownload from "./pages/BuilderDownload";
 
+import TemplateTest from "./pages/TemplateTest";
+
 
 function App() {
 
@@ -23,6 +25,15 @@ function App() {
                 path="/templates"
                 element={<Templates />}
             />
+
+            {import.meta.env.DEV && (
+
+    <Route
+        path="/template-test"
+        element={<TemplateTest />}
+    />
+
+)}
 
             {/* Nested builder routes */}
 
