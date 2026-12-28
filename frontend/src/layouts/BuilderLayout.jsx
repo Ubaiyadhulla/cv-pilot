@@ -1,63 +1,94 @@
 import { useEffect } from "react";
-import { Outlet, Link, useSearchParams } from "react-router";
+
+import {
+    Outlet,
+    Link,
+    useSearchParams
+} from "react-router";
 
 import BuilderSidebar from "../components/builder/BuilderSidebar";
 import ResumePreview from "../components/builder/ResumePreview";
 
 import useResumeStore from "../store/resumeStore";
-import { templates } from "../data/TemplateData.js";
+
+import {
+    DEFAULT_TEMPLATE_ID,
+    isValidTemplate
+} from "../components/templates/templateRegistry";
 
 import logo from "../assets/logos/logo.png";
 
+
 function BuilderLayout() {
 
-    const [searchParams] = useSearchParams();
+    // Read URL query parameters
+
+    const [searchParams, setSearchParams] = useSearchParams();
 
     const templateId = searchParams.get("template");
 
-    const selectedTemplate = templates.find(
-        (template) => template.id === templateId
-    );
+
+    // Get Zustand action
 
     const setTemplateId = useResumeStore(
         (state) => state.setTemplateId
     );
 
+
+    // Resolve the active template
+
+    const activeTemplateId = isValidTemplate(templateId)
+        ? templateId
+        : DEFAULT_TEMPLATE_ID;
+
+
+    // Synchronize URL and Zustand
+
     useEffect(() => {
 
-        if (selectedTemplate) {
-            setTemplateId(selectedTemplate.id);
+        if (templateId !== activeTemplateId) {
+
+            const updatedParams = new URLSearchParams(searchParams);
+
+            updatedParams.set("template", activeTemplateId);
+
+            setSearchParams(updatedParams, {
+                replace: true
+            });
+
         }
 
-    }, [selectedTemplate, setTemplateId]);
+        setTemplateId(activeTemplateId);
 
-    if (!selectedTemplate) {
-        return (
-            <div className="min-h-screen flex flex-col items-center justify-center gap-4">
+    }, [
+        templateId,
+        activeTemplateId,
+        searchParams,
+        setSearchParams,
+        setTemplateId
+    ]);
 
-                <h1>Please select a valid template.</h1>
-
-                <Link to="/templates" className="text-primary">
-                    Choose Template
-                </Link>
-
-            </div>
-        )
-    }
 
     return (
-        <div className="h-screen bg-canvas">
+
+        <div className="min-h-screen bg-canvas">
 
             {/* Builder header */}
 
-            <header className="border-b border-line flex items-center justify-between px-4 md:px-8 py-4">
+            <header className="
+                border-b border-line
+                flex items-center justify-between
+                px-4 md:px-8 py-4
+            ">
 
                 <Link to="/">
+
                     <img
                         src={logo}
                         alt="Resumee"
                         className="w-32"
                     />
+
                 </Link>
 
                 <Link
@@ -69,24 +100,24 @@ function BuilderLayout() {
 
             </header>
 
+
             {/* Main builder layout */}
 
-<main
-    className="
-        grid
-        grid-cols-1
-        lg:grid-cols-[250px_minmax(0,1fr)_minmax(0,1fr)]
-        gap-6
-        max-w-[1600px]
-        mx-auto
-        p-4
-        md:p-8
-        items-start
-    "
->
+            <main className="
+                grid
+                grid-cols-1
+                lg:grid-cols-[250px_minmax(0,1fr)_minmax(0,1fr)]
+                gap-6
+                max-w-[1600px]
+                mx-auto
+                p-4 md:p-8
+                items-start
+            ">
+
                 {/* Left - Sidebar */}
 
                 <BuilderSidebar />
+
 
                 {/* Center - Dynamic form */}
 
@@ -96,9 +127,15 @@ function BuilderLayout() {
 
                 </section>
 
+
                 {/* Right - Live preview */}
 
-                <div className="min-w-0 self-start lg:sticky lg:top-6">
+                <div className="
+                    min-w-0
+                    self-start
+                    lg:sticky
+                    lg:top-6
+                ">
 
                     <ResumePreview />
 
@@ -107,7 +144,9 @@ function BuilderLayout() {
             </main>
 
         </div>
-    )
+
+    );
+
 }
 
-export default BuilderLayout
+export default BuilderLayout;
