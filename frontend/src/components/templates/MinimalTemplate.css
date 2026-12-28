@@ -1,0 +1,259 @@
+/* ==========================
+   MINIMAL RESUME
+========================== */
+
+.minimal-resume {
+    --minimal-primary: #171717;
+    --minimal-text: #292929;
+    --minimal-muted: #525252;
+
+    width: 210mm;
+    min-height: 297mm;
+    padding: 17mm;
+
+    background: #FFFFFF;
+    color: var(--minimal-text);
+
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+.minimal-resume * {
+    box-sizing: border-box;
+}
+
+.minimal-resume :where(h1, h2, h3, p, ul) {
+    margin: 0;
+}
+
+
+/* Header */
+
+.minimal-header {
+    padding-bottom: 2mm;
+}
+
+.minimal-name {
+    font-size: 28pt;
+    font-weight: 600;
+    letter-spacing: -1pt;
+    line-height: 1.15;
+    color: var(--minimal-primary);
+}
+
+.minimal-job-title {
+    margin-top: 1.5mm;
+    font-size: 13pt;
+    font-weight: 400;
+    color: var(--minimal-muted);
+}
+
+.minimal-contact {
+    margin-top: 3mm;
+    font-size: 9.5pt;
+    color: var(--minimal-muted);
+}
+
+
+/* Professional links */
+
+.minimal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1mm 5mm;
+    margin-top: 1mm;
+    font-size: 9.5pt;
+}
+
+.minimal-resume a {
+    color: var(--minimal-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Sections */
+
+.minimal-section {
+    margin-top: 6mm;
+}
+
+.minimal-section-heading {
+    font-size: 13pt;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.25pt;
+    color: var(--minimal-primary);
+    margin-bottom: 2.5mm;
+    break-after: avoid;
+}
+
+
+/* Summary */
+
+.minimal-summary {
+    font-size: 10.5pt;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+
+/* Experience and entries */
+
+.minimal-entry {
+    margin-bottom: 4mm;
+}
+
+.minimal-entry:last-child {
+    margin-bottom: 0;
+}
+
+.minimal-entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4mm;
+    break-after: avoid;
+}
+
+.minimal-entry-header > * {
+    min-width: 0;
+}
+
+.minimal-entry-title {
+    font-size: 11pt;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--minimal-primary);
+}
+
+.minimal-date {
+    font-size: 9.5pt;
+    font-weight: 400;
+    color: var(--minimal-muted);
+    flex-shrink: 0;
+    max-width: 45%;
+    text-align: right;
+}
+
+.minimal-company {
+    font-size: 10.5pt;
+    font-weight: 500;
+    color: var(--minimal-muted);
+}
+
+.minimal-location {
+    font-size: 9.5pt;
+    color: var(--minimal-muted);
+    text-align: right;
+}
+
+
+/* Bullet points */
+
+.minimal-bullet-list {
+    list-style-type: disc;
+    margin-top: 1.5mm;
+    padding-left: 5mm;
+    font-size: 10.5pt;
+}
+
+.minimal-bullet-list li {
+    margin-bottom: 0.8mm;
+    padding-left: 0.5mm;
+    line-height: 1.45;
+}
+
+.minimal-bullet-list li:last-child {
+    margin-bottom: 0;
+}
+
+.minimal-bullet-list li::marker {
+    color: var(--minimal-muted);
+}
+
+
+/* Skills */
+
+.minimal-skills {
+    font-size: 10.5pt;
+    line-height: 1.6;
+}
+
+
+/* Projects */
+
+.minimal-project-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 1mm 3mm;
+    font-size: 9.5pt;
+}
+
+.minimal-technologies {
+    font-size: 10pt;
+    color: var(--minimal-muted);
+    margin-top: 0.8mm;
+}
+
+
+/* Education */
+
+.minimal-institution {
+    margin-top: 0.8mm;
+    font-size: 10.5pt;
+    color: var(--minimal-text);
+}
+
+.minimal-grade {
+    margin-top: 0.8mm;
+    font-size: 10pt;
+    color: var(--minimal-muted);
+}
+
+
+/* Certifications */
+
+.minimal-issuer {
+    margin-top: 0.8mm;
+    font-size: 10.5pt;
+}
+
+.minimal-credential {
+    display: inline-block;
+    margin-top: 0.8mm;
+    font-size: 9.5pt;
+}
+
+
+/* Print styles */
+
+@media print {
+
+    .minimal-resume {
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .minimal-section-heading {
+        break-after: avoid;
+    }
+
+    .minimal-entry-header,
+    .minimal-bullet-list li {
+        break-inside: avoid;
+    }
+
+    .minimal-resume p {
+        orphans: 2;
+        widows: 2;
+    }
+
+}

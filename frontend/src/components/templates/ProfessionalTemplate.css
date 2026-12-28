@@ -1,0 +1,355 @@
+/* ==========================
+   PROFESSIONAL RESUME
+========================== */
+
+.professional-resume {
+
+    --pro-primary: #16365D;
+    --pro-text: #252525;
+    --pro-muted: #4B5563;
+    --pro-border: #16365D;
+
+    width: 210mm;
+    min-height: 297mm;
+
+    padding: 15mm;
+
+    background-color: #FFFFFF;
+    color: var(--pro-text);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.4;
+
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+}
+
+
+.professional-resume * {
+    box-sizing: border-box;
+}
+
+
+.professional-resume h1,
+.professional-resume h2,
+.professional-resume h3,
+.professional-resume p,
+.professional-resume ul {
+    margin: 0;
+}
+
+
+/* ==========================
+   HEADER
+========================== */
+
+.professional-header {
+    padding-bottom: 4mm;
+    border-bottom: 2pt solid var(--pro-primary);
+}
+
+
+.professional-name {
+    font-size: 24pt;
+    font-weight: 700;
+    line-height: 1.15;
+
+    color: var(--pro-primary);
+    letter-spacing: -0.4pt;
+}
+
+
+.professional-header .professional-job-title {
+    font-size: 13pt;
+    font-weight: 500;
+
+    color: var(--pro-muted);
+
+    margin-top: 1.5mm;
+}
+
+
+.professional-header .professional-contact {
+    font-size: 9.5pt;
+
+    margin-top: 2.5mm;
+
+    color: var(--pro-text);
+}
+
+
+/* ==========================
+   PROFESSIONAL LINKS
+========================== */
+
+.professional-links {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 1mm 5mm;
+
+    margin-top: 1.5mm;
+
+    font-size: 9.5pt;
+}
+
+
+.professional-resume a {
+    color: var(--pro-primary);
+
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================
+   RESUME SECTIONS
+========================== */
+
+.professional-section {
+    margin-top: 5mm;
+}
+
+
+.professional-section .professional-section-heading {
+    font-size: 11pt;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.7pt;
+
+    color: var(--pro-primary);
+
+    padding-bottom: 1mm;
+    margin-bottom: 2mm;
+
+    border-bottom: 0.75pt solid var(--pro-border);
+
+    break-after: avoid;
+}
+
+
+/* ==========================
+   PROFESSIONAL SUMMARY
+========================== */
+
+.professional-summary {
+    font-size: 10.5pt;
+    line-height: 1.45;
+
+    white-space: pre-line;
+}
+
+
+/* ==========================
+   EXPERIENCE AND ENTRIES
+========================== */
+
+.professional-entry {
+    margin-bottom: 3.5mm;
+}
+
+
+.professional-entry:last-child {
+    margin-bottom: 0;
+}
+
+
+.professional-entry-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: baseline;
+
+    gap: 4mm;
+
+    break-after: avoid;
+}
+
+
+.professional-entry-header > * {
+    min-width: 0;
+}
+
+
+.professional-entry-title {
+    font-size: 11pt;
+    font-weight: 700;
+
+    color: var(--pro-text);
+
+    line-height: 1.35;
+}
+
+
+.professional-date {
+    font-size: 9.5pt;
+    font-weight: 600;
+
+    color: var(--pro-muted);
+
+    text-align: right;
+
+    flex-shrink: 0;
+    max-width: 45%;
+}
+
+
+.professional-company {
+    font-size: 10.5pt;
+    font-weight: 600;
+
+    color: var(--pro-primary);
+}
+
+
+.professional-location {
+    font-size: 9.5pt;
+
+    color: var(--pro-muted);
+
+    text-align: right;
+}
+
+
+/* ==========================
+   BULLET POINTS
+========================== */
+
+.professional-entry .professional-bullet-list {
+    list-style-type: disc;
+
+    padding-left: 5mm;
+    margin-top: 1.5mm;
+
+    font-size: 10.5pt;
+}
+
+
+.professional-bullet-list li {
+    margin-bottom: 0.8mm;
+
+    padding-left: 0.5mm;
+
+    line-height: 1.4;
+}
+
+
+.professional-bullet-list li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==========================
+   TECHNICAL SKILLS
+========================== */
+
+.professional-skills {
+    font-size: 10.5pt;
+    line-height: 1.5;
+}
+
+
+/* ==========================
+   PROJECTS
+========================== */
+
+.professional-project-links {
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: flex-end;
+
+    gap: 1mm 3mm;
+
+    font-size: 9.5pt;
+}
+
+
+.professional-entry .professional-technologies {
+    font-size: 10pt;
+
+    color: var(--pro-muted);
+
+    font-style: italic;
+
+    margin-top: 0.8mm;
+}
+
+
+/* ==========================
+   EDUCATION
+========================== */
+
+.professional-entry .professional-institution {
+    font-size: 10.5pt;
+    font-weight: 500;
+
+    margin-top: 0.8mm;
+}
+
+
+.professional-entry .professional-grade {
+    font-size: 10pt;
+
+    color: var(--pro-muted);
+
+    margin-top: 0.8mm;
+}
+
+
+/* ==========================
+   CERTIFICATIONS
+========================== */
+
+.professional-entry .professional-issuer {
+    font-size: 10.5pt;
+
+    margin-top: 0.8mm;
+}
+
+
+.professional-credential {
+    display: inline-block;
+
+    font-size: 9.5pt;
+
+    margin-top: 0.8mm;
+}
+
+
+/* ==========================
+   PRINT STYLES
+========================== */
+
+@media print {
+
+    .professional-resume {
+        box-shadow: none;
+
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .professional-section-heading {
+        break-after: avoid;
+    }
+
+    .professional-entry-header {
+        break-inside: avoid;
+    }
+
+    .professional-bullet-list li {
+        break-inside: avoid;
+    }
+
+    .professional-resume p {
+        orphans: 2;
+        widows: 2;
+    }
+
+}

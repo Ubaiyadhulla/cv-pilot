@@ -1,5 +1,8 @@
 import ClassicTemplate from "./ClassicTemplate";
 import ModernTemplate from "./ModernTemplate";
+import ProfessionalTemplate from "./ProfessionalTemplate";
+import MinimalTemplate from "./MinimalTemplate";
+import ElegantTemplate from "./ElegantTemplate";
 
 
 // Default template
@@ -7,35 +10,41 @@ import ModernTemplate from "./ModernTemplate";
 export const DEFAULT_TEMPLATE_ID = "classic";
 
 
-// Registered templates
+// Registered resume templates
 
 const templateRegistry = Object.freeze({
 
     classic: ClassicTemplate,
 
-    modern: ModernTemplate
+    modern: ModernTemplate,
+
+    professional: ProfessionalTemplate,
+
+    minimal: MinimalTemplate,
+
+    elegant: ElegantTemplate
 
 });
+
+
+// Check whether a template exists
+
+export function isValidTemplate(templateId) {
+
+    return Object.hasOwn(templateRegistry, templateId);
+
+}
 
 
 // Get template component
 
 export function getTemplateComponent(templateId) {
 
-    if (!Object.hasOwn(templateRegistry, templateId)) {
+    if (!isValidTemplate(templateId)) {
         return null;
     }
 
     return templateRegistry[templateId];
-
-}
-
-
-// Check whether a template is available
-
-export function isValidTemplate(templateId) {
-
-    return Object.hasOwn(templateRegistry, templateId);
 
 }
 
