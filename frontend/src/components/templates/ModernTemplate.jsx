@@ -258,7 +258,7 @@ function ModernTemplate({ resume }) {
 
                             </SectionHeading>
 
-                            <ul className="modern-skills">
+                            <ul className="modern-skills" data-resume-skills="true">
 
                                 {skills.map((skill) => (
 

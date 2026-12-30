@@ -10,3 +10,5 @@ coverage/
 
 .DS_Store
 Thumbs.db
+# Generated PDF test files
+backend/test-output/

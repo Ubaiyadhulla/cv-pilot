@@ -86,6 +86,9 @@ function TemplateShowcase() {
                                     src={template.image}
                                     alt={`${template.id} resume template`}
                                     className="template-image"
+                                    loading="lazy"
+                                     width={800}
+                                     height={1131}
                                 />
 
                                 <Link

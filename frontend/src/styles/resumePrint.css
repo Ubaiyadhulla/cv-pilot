@@ -1,0 +1,189 @@
+/* ==========================
+   RESUME PRINT CONFIGURATION
+========================== */
+
+@page resume-page {
+
+    size: A4 portrait;
+
+    margin: 15mm;
+
+}
+
+
+/* ==========================
+   PRINT DOCUMENT
+========================== */
+
+@media print {
+
+    html:has(.resume-print-document),
+    body:has(.resume-print-document),
+    #root:has(.resume-print-document) {
+
+        margin: 0;
+        padding: 0;
+
+        width: auto;
+        height: auto;
+
+        background: white;
+
+        overflow: visible;
+    }
+
+
+    .resume-print-document {
+
+        page: resume-page;
+
+        width: auto;
+
+        margin: 0;
+        padding: 0;
+
+        background: white;
+
+        overflow: visible;
+
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+
+    /* Reset screen preview dimensions */
+
+    .resume-print-document > article {
+
+        width: 100% !important;
+
+        min-height: 0 !important;
+
+        height: auto !important;
+
+        padding: 0 !important;
+
+        margin: 0 !important;
+
+        box-shadow: none !important;
+
+        transform: none !important;
+
+        overflow: visible !important;
+    }
+
+
+    /* Prevent isolated headings */
+
+    .resume-print-document h1,
+    .resume-print-document h2,
+    .resume-print-document h3 {
+
+        break-after: avoid;
+
+        break-inside: avoid;
+    }
+
+
+    /* Paragraph pagination */
+
+    .resume-print-document p {
+
+        orphans: 2;
+        widows: 2;
+    }
+
+
+    /* Keep individual bullet points together */
+
+    .resume-print-document li {
+
+        break-inside: avoid;
+
+        orphans: 2;
+        widows: 2;
+    }
+
+
+    /* Keep entry headings together */
+
+    .resume-print-document [class$="-entry-header"] {
+
+        break-inside: avoid;
+
+        break-after: avoid;
+    }
+
+
+    /* Allow long sections to flow across pages */
+
+    .resume-print-document section {
+
+        break-inside: auto;
+    }
+
+
+    /* Prevent long links from overflowing */
+
+    .resume-print-document a {
+
+        overflow-wrap: anywhere;
+    }
+
+
+    /* Hide screen-only elements */
+
+    .resume-no-print {
+
+        display: none !important;
+    }
+
+}
+
+/* ==========================
+   MODERN TEMPLATE PAGINATION
+========================== */
+
+@media print {
+
+    /* Keep final three skills together */
+
+    .resume-print-document
+    [data-resume-skills="true"]
+    li:nth-last-child(-n + 3):not(:last-child) {
+
+        break-after: avoid;
+
+    }
+
+
+    /* Prevent individual skills from splitting */
+
+    .resume-print-document
+    [data-resume-skills="true"] li {
+
+        break-inside: avoid;
+
+    }
+
+
+    /* Keep sidebar headings with content */
+
+    .resume-print-document aside h2,
+    .resume-print-document aside h3 {
+
+        break-after: avoid;
+
+    }
+
+
+    /* Preserve sidebar background colors */
+
+    .resume-print-document aside {
+
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+
+    }
+
+}

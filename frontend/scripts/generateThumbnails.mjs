@@ -212,7 +212,7 @@ async function generateThumbnails() {
 
             await page.evaluate(async () => {
 
-                // eslint-disable-next-line no-undef
+                 
                 await document.fonts.ready;
 
             });

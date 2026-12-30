@@ -1,5 +1,22 @@
 import { create } from "zustand";
 
+import useDraftStatusStore from "./draftStatusStore";
+
+import { safeStorage } from "../utils/safeStorage";
+
+import { resumeDraftSchema } from "../validations/resumeDraftSchema";
+
+
+import {
+    persist,
+    createJSONStorage
+} from "zustand/middleware";
+
+import {
+    STORAGE_KEYS,
+    RESUME_STORAGE_VERSION
+} from "../constants/storageKeys";
+
 
 // Resume sections containing arrays of objects
 
@@ -36,13 +53,40 @@ const createInitialResume = () => ({
     summary: ""
 
 });
+// Select only resume data for persistence
+
+const selectResumeDraft = (state) => ({
+
+    templateId: state.templateId,
+
+    personalDetails: state.personalDetails,
+
+    education: state.education,
+
+    experience: state.experience,
+
+    skills: state.skills,
+
+    projects: state.projects,
+
+    certifications: state.certifications,
+
+    summary: state.summary
+
+});
 
 
-const useResumeStore = create((set) => ({
+const useResumeStore = create(
 
-    // Initial state
+    persist(
 
-    ...createInitialResume(),
+        (set) => ({
+
+            ...createInitialResume(),
+
+   
+
+   
 
 
     // Update selected template
@@ -194,10 +238,79 @@ const useResumeStore = create((set) => ({
 
     // Reset complete resume
 
-    resetResume: () =>
-        set(createInitialResume())
+                // Reset complete resume
 
-}));
+            resetResume: () =>
+                set(createInitialResume())
 
+               }),
+
+        // Persistent storage configuration
+
+        {
+
+            name: STORAGE_KEYS.RESUME_DRAFT,
+
+            version: RESUME_STORAGE_VERSION,
+
+            storage: createJSONStorage(
+                () => safeStorage
+            ),
+
+            partialize: selectResumeDraft,
+
+
+            // Validate saved data before restoring
+
+            merge: (persistedState, currentState) => {
+
+                // No saved resume
+
+                if (persistedState == null) {
+
+                    return currentState;
+
+                }
+
+
+                // Validate stored resume
+
+                const result =
+                    resumeDraftSchema.safeParse(
+                        persistedState
+                    );
+
+
+                // Reject invalid resume structure
+
+                if (!result.success) {
+
+                   console.warn(
+                    "Invalid resume draft detected."
+                    );
+
+                     useDraftStatusStore.getState().markInvalid();
+   
+                     return currentState;
+
+                }
+
+                // Restore valid resume data
+
+                return {
+
+                    ...currentState,
+
+                    ...result.data
+
+                };
+
+            }
+
+        }
+
+    )
+
+);
 
 export default useResumeStore;

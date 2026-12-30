@@ -4,16 +4,15 @@ import {
 } from "react-router";
 
 import {
-
-    FiDownload,
     FiCheckCircle,
     FiAlertCircle,
     FiMinusCircle,
     FiEdit2,
     FiArrowLeft,
     FiFileText
-
 } from "react-icons/fi";
+
+import DownloadResumeButton from "../components/builder/DownloadResumeButton";
 
 import useResumeStore from "../store/resumeStore";
 
@@ -27,20 +26,18 @@ function BuilderDownload() {
     const { search } = useLocation();
 
 
-    // Get resume information
+    // Get resume information from Zustand
 
     const resume = useResumeStore();
 
 
-    // Check resume status
+    // Check resume completion status
 
     const {
-
         selectedTemplate,
         sections,
         incompleteSections,
         isReady
-
     } = getResumeStatus(resume);
 
 
@@ -49,26 +46,20 @@ function BuilderDownload() {
     const handleEdit = (path) => {
 
         navigate({
-
             pathname: path,
-
             search
-
         });
 
     };
 
 
-    // Previous form
+    // Navigate to previous form
 
     const handleBack = () => {
 
         navigate({
-
             pathname: "/builder/summary",
-
             search
-
         });
 
     };
@@ -83,7 +74,7 @@ function BuilderDownload() {
     };
 
 
-    // Display status icon
+    // Display section status icon
 
     const getStatusIcon = (status) => {
 
@@ -184,10 +175,12 @@ function BuilderDownload() {
                         text-primary
                     ">
 
-                        <FiFileText size={25} />
+                        <FiFileText
+                            size={25}
+                            aria-hidden="true"
+                        />
 
                     </div>
-
 
                     <div>
 
@@ -279,10 +272,8 @@ function BuilderDownload() {
 
                                     </p>
 
-
                                     <p className={`
                                         text-xs mt-1
-
                                         ${
                                             section.status === "completed"
                                                 ? "text-success"
@@ -321,7 +312,10 @@ function BuilderDownload() {
                                 "
                             >
 
-                                <FiEdit2 size={15} />
+                                <FiEdit2
+                                    size={15}
+                                    aria-hidden="true"
+                                />
 
                                 Edit
 
@@ -355,6 +349,7 @@ function BuilderDownload() {
                     <FiAlertCircle
                         size={20}
                         className="shrink-0"
+                        aria-hidden="true"
                     />
 
                     <div>
@@ -382,47 +377,9 @@ function BuilderDownload() {
             )}
 
 
-            {/* Download section */}
+            {/* Download PDF */}
 
-            <div className="space-y-3">
-
-                <button
-                    type="button"
-                    disabled
-                    className="
-                        w-full
-                        flex items-center justify-center
-                        gap-3
-                        bg-primary
-                        text-white
-                        font-medium
-                        py-4
-                        rounded-button
-                        disabled:opacity-50
-                        disabled:cursor-not-allowed
-                    "
-                >
-
-                    <FiDownload size={20} />
-
-                    Download PDF
-
-                </button>
-
-
-                {/* Temporary development message */}
-
-                <p className="
-                    text-center
-                    text-sm
-                    text-muted
-                ">
-
-                    PDF generation is not available yet.
-
-                </p>
-
-            </div>
+            <DownloadResumeButton disabled={!isReady} />
 
 
             <hr className="border-line" />
@@ -441,7 +398,10 @@ function BuilderDownload() {
                 "
             >
 
-                <FiArrowLeft size={18} />
+                <FiArrowLeft
+                    size={18}
+                    aria-hidden="true"
+                />
 
                 Back to Summary
 
@@ -452,5 +412,6 @@ function BuilderDownload() {
     );
 
 }
+
 
 export default BuilderDownload;
