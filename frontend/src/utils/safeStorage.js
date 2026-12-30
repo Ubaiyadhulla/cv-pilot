@@ -1,4 +1,4 @@
-import useDraftStatusStore from "../store/draftStatusStore";
+import useDraftStatusStore from "../Store/draftStatusStore.js"
 
 
 // Safe browser storage for resume drafts

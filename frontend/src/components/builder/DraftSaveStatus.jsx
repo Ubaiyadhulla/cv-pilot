@@ -3,7 +3,7 @@ import {
     FiAlertCircle
 } from "react-icons/fi";
 
-import useDraftStatusStore from "../../store/draftStatusStore";
+import useDraftStatusStore from "../../Store/draftStatusStore.js"
 
 
 function DraftSaveStatus() {

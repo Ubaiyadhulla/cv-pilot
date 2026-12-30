@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 
+import DraftSaveStatus from "../components/builder/DraftSaveStatus";
+
 import {
     Outlet,
     Link,
@@ -75,30 +77,60 @@ function BuilderLayout() {
 
             {/* Builder header */}
 
-            <header className="
-                border-b border-line
-                flex items-center justify-between
-                px-4 md:px-8 py-4
-            ">
+               {/* Builder header */}
 
-                <Link to="/">
+<header className="
+    border-b border-line
+    flex items-center justify-between
+    flex-wrap
+    gap-4
+    px-4 md:px-8
+    py-4
+">
 
-                    <img
-                        src={logo}
-                        alt="Resumee"
-                        className="w-32"
-                    />
+    {/* Logo */}
 
-                </Link>
+    <Link to="/">
 
-                <Link
-                    to="/templates"
-                    className="text-primary text-sm font-medium"
-                >
-                    Change Template
-                </Link>
+        <img
+            src={logo}
+            alt="Resumee"
+            className="w-32"
+        />
 
-            </header>
+    </Link>
+
+
+    {/* Automatic saving status */}
+
+    <div className="
+        order-3 md:order-2
+        w-full md:w-auto
+    ">
+
+        <DraftSaveStatus />
+
+    </div>
+
+
+    {/* Change template */}
+
+    <Link
+        to="/templates"
+        className="
+            order-2 md:order-3
+            text-primary
+            text-sm
+            font-medium
+            hover:underline
+        "
+    >
+
+        Change Template
+
+    </Link>
+
+</header>
 
 
             {/* Main builder layout */}
